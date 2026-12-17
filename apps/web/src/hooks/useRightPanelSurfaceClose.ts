@@ -191,6 +191,13 @@ export function useRightPanelSurfaceClose(input: {
   });
   const closeAllSurfaces = useStableCallback(() => closeSurfaces(surfaces));
   const closeSelectedSurfaces = useStableCallback(closeSurfaces);
+  /** For a caller that already asked about the terminals it ends. */
+  const closeAllSurfacesConfirmed = useStableCallback(() =>
+    closeAfterAgentBrowserConfirmation(surfaces, () => {
+      finishClose(surfaces);
+      if (threadRef) useRightPanelStore.getState().close(threadRef);
+    }),
+  );
 
   return {
     closeSurface,
@@ -198,5 +205,6 @@ export function useRightPanelSurfaceClose(input: {
     closeOtherSurfaces,
     closeSurfacesToRight,
     closeAllSurfaces,
+    closeAllSurfacesConfirmed,
   };
 }

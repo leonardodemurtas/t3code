@@ -22,13 +22,19 @@ export function usePreviewPanelInlineSize(
     readonly enabled?: boolean | undefined;
     readonly widthStorageKey?: string | undefined;
     readonly defaultWidth?: number | undefined;
+    /** Room the panel leaves beside it. */
+    readonly siblingMinWidth?: number | undefined;
     readonly container?: HTMLElement | null | undefined;
   } = {},
 ): PreviewPanelInlineSize {
   const enabled = options.enabled ?? true;
   const container = options.container;
+  const siblingMinWidth = options.siblingMinWidth ?? SIBLING_COLUMN_MIN_WIDTH;
   const [maxWidth, setMaxWidth] = useState(() =>
-    getPreviewPanelMaxWidth(typeof window === "undefined" ? 1280 : window.innerWidth),
+    getPreviewPanelMaxWidth(
+      typeof window === "undefined" ? 1280 : window.innerWidth,
+      siblingMinWidth,
+    ),
   );
   const { width, handlers } = useResizableWidth({
     storageKey: options.widthStorageKey ?? PREVIEW_PANEL_WIDTH_STORAGE_KEY,
@@ -45,7 +51,7 @@ export function usePreviewPanelInlineSize(
     // flash on mount. Only the derived cap is stored: the row resizes every frame
     // of a sidebar drag, but an unchanged cap skips re-rendering the owner.
     const measure = () => {
-      setMaxWidth(getPreviewPanelMaxWidth(view.innerWidth, row?.clientWidth));
+      setMaxWidth(getPreviewPanelMaxWidth(view.innerWidth, siblingMinWidth, row?.clientWidth));
     };
     measure();
     let frame = 0;
@@ -67,10 +73,14 @@ export function usePreviewPanelInlineSize(
   return { width, handlers, observeRow };
 }
 
-function getPreviewPanelMaxWidth(viewportWidth: number, containerWidth?: number): number {
+function getPreviewPanelMaxWidth(
+  viewportWidth: number,
+  siblingMinWidth: number,
+  containerWidth?: number,
+): number {
   const fractionCap = Math.floor(viewportWidth * PREVIEW_PANEL_MAX_WIDTH_FRACTION);
   const containerCap =
-    containerWidth === undefined ? Infinity : Math.floor(containerWidth) - SIBLING_COLUMN_MIN_WIDTH;
+    containerWidth === undefined ? Infinity : Math.floor(containerWidth) - siblingMinWidth;
   // Keep max >= min; an inverted clamp would overwrite the saved width on drag end.
   return Math.max(PREVIEW_PANEL_MIN_WIDTH, Math.min(fractionCap, containerCap));
 }

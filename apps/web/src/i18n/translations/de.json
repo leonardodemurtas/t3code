@@ -10295,9 +10295,6 @@
   "cdda050d769e26c1": "Thread-Detailpanel umschalten",
   "635f510f4af6bde9": ["Thread-Details umschalten (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Thread-Details umschalten",
-  "767a05d136c8f38e": ["Terminalbereich umschalten (", ["shortcut"], ")"],
-  "9d058a18b3bf4322": "Terminalbereich umschalten",
-  "69605e01d600b453": "Terminalbereich ist nicht verfügbar",
   "c8931991393ed6ef": ["Rechtes Panel umschalten (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Rechtes Panel umschalten",
   "43d344f85cc9b2ba": "Rechtes Panel ist nicht verfügbar",
@@ -16011,7 +16008,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -23491,5 +23497,133 @@
   "020d18c320e5dd3f": "Nach unten",
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
+  "4b2c8969f0979a61": "Heute abgeschlossen",
+  "8a2bea1df682031d": "Nutzungslimit",
+  "80eea8bf570080ab": "Prüfen",
+  "112347ffd282efaa": "Ergebnis anzeigen",
+  "cc61c0e08d01bcfe": "Alle",
+  "22edfb9ef11a8ac2": "Keine passenden Ausführungen",
+  "3a38d8a4f875951a": "Agenten",
+  "4182452f82dcd579": "Letzte Ausführung pro Chat, einschließlich laufender Aufgaben und heutiger Ergebnisse.",
+  "fd7ec0819b7570e9": "Aufgabe",
+  "204167c06dc9fb6e": "Status",
+  "9dc30e0b241d564f": "Dauer",
+  "8fd76fb760f07d7b": "Aktionen",
+  "2a0d922f648c73b8": "Dashboard öffnen",
+  "503731ae352eabd1": "Agentenmonitor öffnen",
+  "201d23b39a70d0df": "Fortsetzen",
+  "630ea052e7a6321b": ["Neuer Chat in ", ["title"]],
+  "a959d634705a5dc5": "Neuer Chat",
+  "11187ac1d4e0b079": "Chat konnte nicht gestartet werden",
+  "86fb10c3c29624a0": "Dashboard",
+  "a3907d9f1f40a10b": "Projekte sortieren",
+  "183e20a7427af916": "Zuletzt aktiv",
+  "784b49560c5d717d": "Noch keine Projekte",
+  "10523afeb5245e9a": "Angeheftete Projekte",
+  "89e97f6ce9412b22": "Weitere Projekte",
+  "04d2c341dbf608ed": "Navigation im Arbeitsbereich",
+  "eda3b35a0ada8665": "Thread in einem Projekt starten",
+  "bdb7cf23b58bea6d": "Noch keine Limits gemeldet.",
+  "c58addc4cf31d35b": "Arbeit fortsetzen",
+  "63a6e6f43bf1dfcb": "Nichts wartet auf dich.",
+  "58101a00853c7558": [["count"], " zurück"],
+  "8dd32b5e97db711f": [["count"], " voraus"],
+  "5905f82efb0bf135": [["count"], " nicht committet"],
+  "d9d9a3d7a0cf8739": ["PR #", ["number"]],
+  "0a9eedcf8190d085": "Pull läuft…",
+  "123b7b101197354d": [["total"], " im letzten Jahr"],
+  "09cdd20ef79e5ff3": "Weniger",
+  "a1837e8970bd115d": [["count"], " Token"],
+  "8d884543763db471": [
+    ["count"],
+    " ",
+    [
+      "n",
+      "plural",
+      {
+        "one": "Beitrag",
+        "other": "Beiträge"
+      }
+    ]
+  ],
+  "ed7929704f0c3836": "Claude-Aktivität",
+  "a599c85188be9c7f": "Beispieldaten",
+  "95b8b1b9465976c6": "Codex-Aktivität",
+  "94cfe051395ec73b": "GitHub-Aktivität",
+  "bef25041a2b31590": "Hefte ein Projekt aus der Liste unten an, damit es hier bleibt.",
+  "4bebf7e320823569": "Aktivitätsquelle",
+  "f7458f9a01a9697a": "verbraucht",
+  "fdb5a58674345d57": "übrig",
+  "ea86390a27cd7d7f": "Andere Konten",
+  "a08d3562802c09aa": "Verfügbare Tokens",
+  "ffa36c9c88f1762d": "Derzeit am meisten übrig",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " braucht dich"],
+        "other": [["count"], " brauchen dich"]
+      }
+    ]
+  ],
+  "82c284fcc8b3ffcb": [["count"], " fertig"],
+  "dd26b8b581678aaf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Commit"],
+        "other": [["count"], " Commits"]
+      }
+    ],
+    " pullen"
+  ],
+  "cf223f86906958e5": "Gestartete Chats, letzte 7 Tage",
+  "d4c173fb3f1f1f20": ["Mindestens ", ["count"]],
+  "62188cd5dea36d2d": [["count"], " insgesamt"],
+  "1d4b1bde82eb9303": "Neu",
+  "540bf7177e91adde": "Erledigte Chats",
+  "99374e28c7151533": "Keine Chats",
+  "4b4347a583a51a97": "Braucht dich",
+  "153dca26049e2574": "Fertig",
+  "958e2fc57cee41dc": ["Details zu ", ["title"], " anzeigen"],
+  "bc6d7c6f8a892c2c": "Computer",
+  "0dce44b250821594": "Letzter Chat",
+  "40e87b26054f143d": "Bereich schließen",
+  "d66b2a48b5e07d24": "Bereich über dem Chat schweben lassen",
+  "b7d1f0fcfbcc67a4": "Bereich neben dem Chat anheften",
+  "e4d1f6b3c53ef379": "Bereich minimieren",
+  "08b8e2252bcf1470": "Terminals in diesem Bereich beenden?",
+  "348a391eebf165ea": "Beenden und schließen",
+  "a0ba56015b1cc514": "Minimieren",
+  "c335442559352dce": "Terminal läuft",
+  "1438c52caf6edbd2": "Terminal geöffnet",
+  "85dce58cc95211df": "Anzeigen",
+  "c9ca93ee351c9956": [
+    "Geöffnet: ",
+    ["labels"],
+    ". Beim Schließen des Bereichs wird alles beendet, was noch läuft, und der Verlauf gelöscht. Beim Minimieren bleibt alles, wie es ist."
+  ],
+  "3240113fceec3154": "Daneben öffnen",
+  "2eaafe6f7cfc2190": "Links geöffnet",
+  "a3fc729e4dd1068d": "Rechts geöffnet",
+  "11704012f3da920d": "Diese Seite schließen",
+  "f8f644d2e10ff981": "Chat neben diesem öffnen",
+  "ac29b0467dc525e8": "Zuletzt verwendet",
+  "874e55f42e1d7840": "Chat suchen",
+  "bb7b2197b9ac1fc7": "Keine Chats gefunden",
+  "295286b73be64e9c": "Anderes Projekt",
+  "4952353f852cc6ed": "Ablegen, um links zu öffnen",
+  "56b518b1fac86fe3": "Ablegen, um rechts zu öffnen",
+  "6c687a7c7f78a5b4": "Breite der beiden Chats ändern",
+  "784095705664f902": "In Figma öffnen",
+  "18b665436a2b61e7": "Figma schließen",
+  "030c55e149aff33f": "Figma-Datei",
+  "f08a73eac7a48810": "In diesem Chat verlinkt",
+  "fb675dd6f4d940c2": "Zuletzt in diesem Projekt verwendet",
+  "7398bec25f157d5e": "Figma-Link einfügen",
+  "a88ef3f8d5575424": "Das ist kein Link zu einer Figma-Datei.",
+  "fbdc748c6dc15d64": ["Die Figma-Datei konnte nicht geöffnet werden. ", ["reason"]]
 }

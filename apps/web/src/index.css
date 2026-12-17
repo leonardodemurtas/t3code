@@ -130,6 +130,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --desktop-window-right-resize-inset: 0px;
   --workspace-topbar-height: 52px;
   --workspace-controls-top: 0px;
+  --workspace-second-row-top: calc(var(--workspace-controls-top) + var(--workspace-topbar-height));
   --workspace-titlebar-control-size: 2rem;
   --workspace-titlebar-control-gap: 0.75rem;
   /* Center the 1rem trigger glyph on the sidebar's 1.5rem icon column (Search and footer). */
@@ -177,6 +178,15 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --workspace-native-controls-inset: calc(
     100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px) + 0.75rem
   );
+}
+
+/* A chat's header is the second row: below the window buttons and the sidebar trigger, so it
+   clears neither. */
+.workspace-below-bar {
+  --workspace-controls-top: var(--workspace-second-row-top);
+  --workspace-controls-right: calc(env(safe-area-inset-right) + 0.75rem);
+  --workspace-native-controls-inset: var(--workspace-gutter-end);
+  --workspace-titlebar-content-left: var(--workspace-gutter-start);
 }
 
 /* The font tokens are declared outside the inline theme so utilities reference
@@ -266,6 +276,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --color-diff-deletion-foreground: var(--diff-deletion-foreground);
   --color-info-foreground: var(--info-foreground);
   --color-info: var(--info);
+  --color-pane-left: var(--color-violet-400);
+  --color-pane-right: var(--color-pink-400);
   --color-guest: var(--guest);
   --color-guest-foreground: var(--guest-foreground);
   --color-guest-surface: var(--guest-surface);

@@ -38,6 +38,7 @@ import { deviceEnvironment } from "../../state/device";
 import { readEnvironmentSupportsServerBrowser } from "../../state/entities";
 import { environmentSummaries } from "../../state/presentation";
 import { environmentServerConfigsAtom } from "../../state/server";
+import { isFigmaPaneTab } from "../../splitPanes";
 
 /**
  * Shows browsers an agent or another client revealed for a thread: floating
@@ -51,6 +52,7 @@ export function revealServerTabs(
 ): void {
   if (!readEnvironmentSupportsServerBrowser(threadRef.environmentId)) return;
   for (const session of sessions) {
+    if (isFigmaPaneTab(session)) continue;
     const force = session.revealRequest?.force === true;
     if (!options.autoShowFloatingPreview && !force) continue;
     const panel = useRightPanelStore.getState().byThreadKey[scopedThreadKey(threadRef)];
@@ -68,7 +70,9 @@ export function revealServerTabs(
 }
 
 const isHiddenFromPanel = (session: PreviewSessionSnapshot, closingTabIds: ReadonlySet<string>) =>
-  (session.runtime === "server" && session.reveal === false) || closingTabIds.has(session.tabId);
+  (session.runtime === "server" && session.reveal === false) ||
+  closingTabIds.has(session.tabId) ||
+  isFigmaPaneTab(session);
 
 /** The tab the browser shortcut opens: never one an agent keeps in the background or one closing. */
 export function panelBrowserTabId(

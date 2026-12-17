@@ -833,6 +833,19 @@ export const useTerminalUiStateStore = create<TerminalUiStateStoreState>()(
       version: 4,
       storage: createJSONStorage(createTerminalUiStateStorage),
       migrate: migratePersistedTerminalUiStateStoreState,
+      // Terminals live in the right panel. A drawer saved as open would still take keyboard focus.
+      merge: (persisted, current) => {
+        const state = { ...current, ...(persisted as Partial<TerminalUiStateStoreState>) };
+        return {
+          ...state,
+          terminalUiStateByThreadKey: Object.fromEntries(
+            Object.entries(state.terminalUiStateByThreadKey).map(([key, value]) => [
+              key,
+              { ...value, terminalOpen: false },
+            ]),
+          ),
+        };
+      },
       partialize: (state) => ({
         terminalUiStateByThreadKey: state.terminalUiStateByThreadKey,
         serverObservationsByThreadKey: Object.fromEntries(

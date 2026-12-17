@@ -35,6 +35,11 @@ export function isShellLessPage(pathname: string) {
   return SHELL_LESS_PATHS.has(pathname);
 }
 
+let lastChatHref = "/";
+export function getLastChatHref() {
+  return lastChatHref;
+}
+
 let mainAppHref: string | null = null;
 let appModalReturnHref: string | null = null;
 let appModalReturnHistoryIndex: number | null = null;
@@ -65,6 +70,7 @@ function dismissAppModalEntries(keys: readonly string[]) {
 
 /** Remembers where Settings, Usage, and the utility pages lead back to. */
 export function startMainAppLocationTracking(router: AnyRouter): () => void {
+  lastChatHref = "/";
   initialHistoryIndex = router.state.location.state.__TSR_index;
   const record = () => {
     const { pathname } = router.state.location;
@@ -83,6 +89,7 @@ export function startMainAppLocationTracking(router: AnyRouter): () => void {
     appModalReturnThreadTarget = resolveThreadRouteTarget(
       router.state.matches.at(-1)?.params ?? {},
     );
+    if (appModalReturnThreadTarget) lastChatHref = href;
     if (!isSidebarUtilityPage(pathname)) mainAppHref = href;
   };
   record();

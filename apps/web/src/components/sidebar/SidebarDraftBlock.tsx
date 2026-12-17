@@ -36,6 +36,7 @@ import {
   JumpHintBadge,
   sidebarCardHeightRem,
 } from "./SidebarThreadRow";
+import { SidebarPaneLine, SidebarPaneMarker } from "../split/PaneMarker";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { resolveSidebarRowLines, type SidebarRowLayout } from "./sidebarRowLayout";
 
@@ -228,12 +229,14 @@ const SidebarDraftRow = memo(function SidebarDraftRow(props: {
         onContextMenu={handleContextMenu}
         onKeyDown={handleKeyDown}
       >
+        <SidebarPaneLine target={{ kind: "draft", draftId }} />
         <div
           className="relative z-10 h-(--sidebar-card-height) px-(--sidebar-row-content-inset) py-(--sidebar-content-inset)"
           style={{ "--sidebar-card-height": props.cardHeight } as CSSProperties}
         >
           <div className="flex h-5 min-w-0 items-center gap-1.5">
             <SquarePenIcon aria-hidden className={draftPenClassName} />
+            <SidebarPaneMarker target={{ kind: "draft", draftId }} />
             {props.project ? (
               <ProjectFavicon
                 project={props.project}

@@ -51,7 +51,16 @@
         };
         // Keep this small boot-time copy in sync with the built-in palettes so
         // the selected theme is visible before the app has mounted.
+        const DEFAULT_FRONTEND_THEME = "figma-custom-frontend";
         const BUILT_IN_THEME_PALETTES = {
+          [DEFAULT_FRONTEND_THEME]: {
+            dark: {
+              background: "#151a21",
+              foreground: "#e6e9ee",
+              accent: "#4a6075",
+              chrome: "#151a21",
+            },
+          },
           "t3-chat": {
             light: {
               background: "oklch(0.982446 0.010114 325.653)",
@@ -130,6 +139,7 @@
           ]),
         );
         const RESERVED_THEME_IDS = [
+          DEFAULT_FRONTEND_THEME,
           "system",
           "light",
           "dark",
@@ -219,7 +229,7 @@
         };
 
         try {
-          const storedTheme = window.localStorage.getItem("t3code:theme");
+          const storedTheme = window.localStorage.getItem("t3code:theme") ?? DEFAULT_FRONTEND_THEME;
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const LEGACY_THEME_IDS = {
             "t3-chat-dark": "t3-chat",
@@ -248,7 +258,7 @@
             themeModes !== null;
           const theme = isKnownTheme && storedTheme ? storedTheme : "system";
           const isThemed = isKnownTheme && themeModes !== null;
-          const baseAppearance = customTheme ? customTheme.appearance : "light";
+          const baseAppearance = customTheme?.appearance ?? builtInModes?.[0] ?? "light";
           const systemMode = prefersDark ? "dark" : "light";
           const storedAppearanceMode = window.localStorage.getItem(
             THEME_APPEARANCE_MODE_STORAGE_KEY,

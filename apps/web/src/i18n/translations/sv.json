@@ -10158,9 +10158,6 @@
   "cdda050d769e26c1": "Växla panelen med tråddetaljer",
   "635f510f4af6bde9": ["Växla tråddetaljer (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Växla tråddetaljer",
-  "767a05d136c8f38e": ["Växla terminallådan (", ["shortcut"], ")"],
-  "9d058a18b3bf4322": "Växla terminallådan",
-  "69605e01d600b453": "Terminallådan är inte tillgänglig",
   "c8931991393ed6ef": ["Växla högerpanelen (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Växla högerpanelen",
   "43d344f85cc9b2ba": "Högerpanelen är inte tillgänglig",
@@ -15867,7 +15864,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -23262,5 +23268,133 @@
   "020d18c320e5dd3f": "Flytta ned",
   "f706aecb14cff5d5": ["Indata: ", ["tokens"], ", ", ["cached"], " cachade"],
   "4dfea773d58f15a8": ["Indata: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]],
+  "4b2c8969f0979a61": "Slutförda i dag",
+  "8a2bea1df682031d": "Användningsgräns",
+  "80eea8bf570080ab": "Granska",
+  "112347ffd282efaa": "Visa resultat",
+  "cc61c0e08d01bcfe": "Alla",
+  "22edfb9ef11a8ac2": "Inga matchande körningar",
+  "3a38d8a4f875951a": "Agenter",
+  "4182452f82dcd579": "Senaste körningen per chatt, inklusive pågående arbete och dagens resultat.",
+  "fd7ec0819b7570e9": "Uppgift",
+  "204167c06dc9fb6e": "Status",
+  "9dc30e0b241d564f": "Förfluten tid",
+  "8fd76fb760f07d7b": "Åtgärder",
+  "2a0d922f648c73b8": "Öppna översikten",
+  "503731ae352eabd1": "Öppna agentövervakning",
+  "201d23b39a70d0df": "Återuppta",
+  "630ea052e7a6321b": ["Ny chatt i ", ["title"]],
+  "a959d634705a5dc5": "Ny chatt",
+  "11187ac1d4e0b079": "Det gick inte att starta chatten",
+  "86fb10c3c29624a0": "Översikt",
+  "a3907d9f1f40a10b": "Sortera projekt",
+  "183e20a7427af916": "Senast aktiva",
+  "784b49560c5d717d": "Inga projekt ännu",
+  "10523afeb5245e9a": "Fästa projekt",
+  "89e97f6ce9412b22": "Övriga projekt",
+  "04d2c341dbf608ed": "Navigering i arbetsytan",
+  "eda3b35a0ada8665": "Starta en tråd i ett projekt",
+  "bdb7cf23b58bea6d": "Inga gränser har rapporterats än.",
+  "c58addc4cf31d35b": "Återuppta arbetet",
+  "63a6e6f43bf1dfcb": "Inget väntar på dig.",
+  "58101a00853c7558": [["count"], " efter"],
+  "8dd32b5e97db711f": [["count"], " före"],
+  "5905f82efb0bf135": [["count"], " ej committade"],
+  "d9d9a3d7a0cf8739": ["PR #", ["number"]],
+  "0a9eedcf8190d085": "Hämtar…",
+  "123b7b101197354d": [["total"], " det senaste året"],
+  "09cdd20ef79e5ff3": "Mindre",
+  "a1837e8970bd115d": [["count"], " token"],
+  "8d884543763db471": [
+    ["count"],
+    " ",
+    [
+      "n",
+      "plural",
+      {
+        "one": "bidrag",
+        "other": "bidrag"
+      }
+    ]
+  ],
+  "ed7929704f0c3836": "Claude-aktivitet",
+  "a599c85188be9c7f": "Exempeldata",
+  "95b8b1b9465976c6": "Codex-aktivitet",
+  "94cfe051395ec73b": "GitHub-aktivitet",
+  "bef25041a2b31590": "Fäst ett projekt från listan nedan för att ha det här.",
+  "4bebf7e320823569": "Aktivitetskälla",
+  "f7458f9a01a9697a": "använt",
+  "fdb5a58674345d57": "kvar",
+  "ea86390a27cd7d7f": "Andra konton",
+  "a08d3562802c09aa": "Tillgängliga tokens",
+  "ffa36c9c88f1762d": "Mest kvar just nu",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " behöver dig"],
+        "other": [["count"], " behöver dig"]
+      }
+    ]
+  ],
+  "82c284fcc8b3ffcb": [["count"], " klara"],
+  "dd26b8b581678aaf": [
+    "Hämta ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " commit"],
+        "other": [["count"], " commits"]
+      }
+    ]
+  ],
+  "cf223f86906958e5": "Startade chattar, senaste 7 dagarna",
+  "d4c173fb3f1f1f20": ["Minst ", ["count"]],
+  "62188cd5dea36d2d": ["Totalt ", ["count"]],
+  "1d4b1bde82eb9303": "Ny",
+  "540bf7177e91adde": "Avklarade chattar",
+  "99374e28c7151533": "Inga chattar",
+  "4b4347a583a51a97": "Behöver dig",
+  "153dca26049e2574": "Klar",
+  "958e2fc57cee41dc": ["Visa detaljer för ", ["title"]],
+  "bc6d7c6f8a892c2c": "Dator",
+  "0dce44b250821594": "Senaste chatten",
+  "40e87b26054f143d": "Stäng panelen",
+  "d66b2a48b5e07d24": "Låt panelen sväva över chatten",
+  "b7d1f0fcfbcc67a4": "Fäst panelen bredvid chatten",
+  "e4d1f6b3c53ef379": "Minimera panelen",
+  "08b8e2252bcf1470": "Avsluta terminalerna i den här panelen?",
+  "348a391eebf165ea": "Avsluta och stäng",
+  "a0ba56015b1cc514": "Minimera",
+  "c335442559352dce": "Terminalen körs",
+  "1438c52caf6edbd2": "Terminalen är öppen",
+  "85dce58cc95211df": "Visa",
+  "c9ca93ee351c9956": [
+    "Öppna: ",
+    ["labels"],
+    ". Om du stänger panelen stoppas allt som fortfarande körs och historiken rensas. Om du minimerar den behålls allt som det är."
+  ],
+  "3240113fceec3154": "Öppna bredvid",
+  "2eaafe6f7cfc2190": "Öppen till vänster",
+  "a3fc729e4dd1068d": "Öppen till höger",
+  "11704012f3da920d": "Stäng den här sidan",
+  "f8f644d2e10ff981": "Öppna en chatt bredvid den här",
+  "ac29b0467dc525e8": "Senaste",
+  "874e55f42e1d7840": "Hitta en chatt",
+  "bb7b2197b9ac1fc7": "Inga chattar hittades",
+  "295286b73be64e9c": "Annat projekt",
+  "4952353f852cc6ed": "Släpp för att öppna till vänster",
+  "56b518b1fac86fe3": "Släpp för att öppna till höger",
+  "6c687a7c7f78a5b4": "Ändra bredden på de två chattarna",
+  "784095705664f902": "Öppna i Figma",
+  "18b665436a2b61e7": "Stäng Figma",
+  "030c55e149aff33f": "Figma-fil",
+  "f08a73eac7a48810": "Länkad i den här chatten",
+  "fb675dd6f4d940c2": "Senast använd i det här projektet",
+  "7398bec25f157d5e": "Klistra in en Figma-länk",
+  "a88ef3f8d5575424": "Det här är inte en länk till en Figma-fil.",
+  "fbdc748c6dc15d64": ["Det gick inte att öppna Figma-filen. ", ["reason"]]
 }

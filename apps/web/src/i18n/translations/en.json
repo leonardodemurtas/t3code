@@ -10044,9 +10044,6 @@
   "cdda050d769e26c1": "Toggle thread details panel",
   "635f510f4af6bde9": ["Toggle thread details (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Toggle thread details",
-  "767a05d136c8f38e": ["Toggle terminal drawer (", ["shortcut"], ")"],
-  "9d058a18b3bf4322": "Toggle terminal drawer",
-  "69605e01d600b453": "Terminal drawer is unavailable",
   "c8931991393ed6ef": ["Toggle right panel (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Toggle right panel",
   "43d344f85cc9b2ba": "Right panel is unavailable",
@@ -15751,7 +15748,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -23121,5 +23127,133 @@
   "020d18c320e5dd3f": "Move down",
   "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
   "4dfea773d58f15a8": ["Input: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Output: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
+  "4b2c8969f0979a61": "Completed today",
+  "8a2bea1df682031d": "Usage limit",
+  "80eea8bf570080ab": "Review",
+  "112347ffd282efaa": "View result",
+  "cc61c0e08d01bcfe": "All",
+  "22edfb9ef11a8ac2": "No matching runs",
+  "3a38d8a4f875951a": "Agents",
+  "4182452f82dcd579": "Latest run per chat, including work in progress and results from today.",
+  "fd7ec0819b7570e9": "Task",
+  "204167c06dc9fb6e": "Status",
+  "9dc30e0b241d564f": "Elapsed",
+  "8fd76fb760f07d7b": "Actions",
+  "2a0d922f648c73b8": "Open dashboard",
+  "503731ae352eabd1": "Open agent monitor",
+  "201d23b39a70d0df": "Resume",
+  "630ea052e7a6321b": ["New chat in ", ["title"]],
+  "a959d634705a5dc5": "New chat",
+  "11187ac1d4e0b079": "Failed to start chat",
+  "86fb10c3c29624a0": "Dashboard",
+  "a3907d9f1f40a10b": "Sort projects",
+  "183e20a7427af916": "Recently active",
+  "784b49560c5d717d": "No projects yet",
+  "10523afeb5245e9a": "Pinned projects",
+  "89e97f6ce9412b22": "Other projects",
+  "04d2c341dbf608ed": "Workspace navigation",
+  "eda3b35a0ada8665": "Start a thread in a project",
+  "bdb7cf23b58bea6d": "No limits reported yet.",
+  "c58addc4cf31d35b": "Resume work",
+  "63a6e6f43bf1dfcb": "Nothing is waiting on you.",
+  "58101a00853c7558": ["Behind ", ["count"]],
+  "8dd32b5e97db711f": ["Ahead ", ["count"]],
+  "5905f82efb0bf135": [["count"], " uncommitted"],
+  "d9d9a3d7a0cf8739": ["PR #", ["number"]],
+  "0a9eedcf8190d085": "Pulling…",
+  "123b7b101197354d": [["total"], " in the last year"],
+  "09cdd20ef79e5ff3": "Less",
+  "a1837e8970bd115d": [["count"], " tokens"],
+  "8d884543763db471": [
+    ["count"],
+    " ",
+    [
+      "n",
+      "plural",
+      {
+        "one": "contribution",
+        "other": "contributions"
+      }
+    ]
+  ],
+  "ed7929704f0c3836": "Claude activity",
+  "a599c85188be9c7f": "Sample data",
+  "95b8b1b9465976c6": "Codex activity",
+  "94cfe051395ec73b": "GitHub activity",
+  "bef25041a2b31590": "Pin a project from the list below to keep it here.",
+  "4bebf7e320823569": "Activity source",
+  "f7458f9a01a9697a": "used",
+  "fdb5a58674345d57": "left",
+  "ea86390a27cd7d7f": "Other accounts",
+  "a08d3562802c09aa": "Available tokens",
+  "ffa36c9c88f1762d": "Most left now",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " needs you"],
+        "other": [["count"], " need you"]
+      }
+    ]
+  ],
+  "82c284fcc8b3ffcb": [["count"], " finished"],
+  "dd26b8b581678aaf": [
+    "Pull ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " commit"],
+        "other": [["count"], " commits"]
+      }
+    ]
+  ],
+  "cf223f86906958e5": "Chats started, last 7 days",
+  "d4c173fb3f1f1f20": ["At least ", ["count"]],
+  "62188cd5dea36d2d": [["count"], " total"],
+  "1d4b1bde82eb9303": "New",
+  "540bf7177e91adde": "Settled chats",
+  "99374e28c7151533": "No chats",
+  "4b4347a583a51a97": "Needs you",
+  "153dca26049e2574": "Finished",
+  "958e2fc57cee41dc": ["Show details for ", ["title"]],
+  "bc6d7c6f8a892c2c": "Computer",
+  "0dce44b250821594": "Latest chat",
+  "40e87b26054f143d": "Close panel",
+  "d66b2a48b5e07d24": "Float panel over the chat",
+  "b7d1f0fcfbcc67a4": "Pin panel beside the chat",
+  "e4d1f6b3c53ef379": "Minimize panel",
+  "08b8e2252bcf1470": "End the terminals in this panel?",
+  "348a391eebf165ea": "End and close",
+  "a0ba56015b1cc514": "Minimize",
+  "c335442559352dce": "Terminal running",
+  "1438c52caf6edbd2": "Terminal open",
+  "85dce58cc95211df": "Show",
+  "c9ca93ee351c9956": [
+    "Open: ",
+    ["labels"],
+    ". Closing the panel stops anything still running and clears the history. Minimizing keeps everything as it is."
+  ],
+  "3240113fceec3154": "Open beside",
+  "2eaafe6f7cfc2190": "Open on the left",
+  "a3fc729e4dd1068d": "Open on the right",
+  "11704012f3da920d": "Close this side",
+  "f8f644d2e10ff981": "Open a chat beside this one",
+  "ac29b0467dc525e8": "Recent",
+  "874e55f42e1d7840": "Find a chat",
+  "bb7b2197b9ac1fc7": "No chats found",
+  "295286b73be64e9c": "Other project",
+  "4952353f852cc6ed": "Drop to open on the left",
+  "56b518b1fac86fe3": "Drop to open on the right",
+  "6c687a7c7f78a5b4": "Resize the two chats",
+  "784095705664f902": "Open in Figma",
+  "18b665436a2b61e7": "Close Figma",
+  "030c55e149aff33f": "Figma file",
+  "f08a73eac7a48810": "Linked in this chat",
+  "fb675dd6f4d940c2": "Last used in this project",
+  "7398bec25f157d5e": "Paste a Figma link",
+  "a88ef3f8d5575424": "This is not a link to a Figma file.",
+  "fbdc748c6dc15d64": ["Could not open the Figma file. ", ["reason"]]
 }

@@ -31,6 +31,7 @@ import {
   type ContextChipAccentKind,
 } from "./lib/contextChipAccents";
 
+import figmaFrontendTheme from "./figmaFrontendTheme.json";
 import { m } from "./i18n/messages";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { applyThemeBackground } from "./themeBackground";
@@ -420,7 +421,7 @@ function getEnvironmentThemes(): ReadonlyArray<ThemeDefinition> {
 }
 
 export function isReservedThemeId(themeId: string): boolean {
-  return RESERVED_THEME_IDS.has(themeId);
+  return themeId === FIGMA_FRONTEND_THEME_ID || RESERVED_THEME_IDS.has(themeId);
 }
 
 export function getStoredCustomThemeCollection(
@@ -1274,7 +1275,12 @@ export function updateThemeColorFamily(
   }
 }
 
-const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = BUILT_IN_THEMES;
+export const FIGMA_FRONTEND_THEME_ID = figmaFrontendTheme.id;
+export const FIGMA_FRONTEND_THEME = parseThemeFile(figmaFrontendTheme);
+const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [
+  FIGMA_FRONTEND_THEME,
+  ...BUILT_IN_THEMES,
+];
 
 export function getThemeDefinition(theme: ThemePreference): ThemeDefinition | null {
   const themeId = themeIdFromPreference(theme);

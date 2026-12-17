@@ -218,9 +218,12 @@ export function createWorkspaceFocusController(doc: Document) {
     return false;
   };
   const focus = (name: string, restore = true, selector?: string, keepScroll = false) => {
-    const areas = Array.from(doc.querySelectorAll<HTMLElement>(AREA_SELECTOR)).filter(
-      isWorkspaceElementVisible,
-    );
+    // Two chats side by side have the same area names; a request means the active one's.
+    const inactive = (element: Element) =>
+      Number(element.closest('[data-thread-pane="inactive"]') !== null);
+    const areas = Array.from(doc.querySelectorAll<HTMLElement>(AREA_SELECTOR))
+      .filter(isWorkspaceElementVisible)
+      .sort((left, right) => inactive(left) - inactive(right));
     const area =
       name === "content"
         ? (areas.find((element) => element.dataset.workspaceArea === "composer") ??
@@ -313,6 +316,8 @@ export function createWorkspaceFocusController(doc: Document) {
     const lostTop = lost.getBoundingClientRect().top;
     requestAnimationFrame(() => {
       if (
+        // A requested area is still loading. Focus parked elsewhere would read as the user's choice.
+        pending ||
         doc.activeElement !== doc.body ||
         !doc.hasFocus() ||
         // Scrolling swaps these out; focusing elsewhere would pull a screen reader's cursor along.

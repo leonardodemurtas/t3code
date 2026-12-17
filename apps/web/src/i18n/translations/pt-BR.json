@@ -10238,9 +10238,6 @@
   "cdda050d769e26c1": "Alternar painel de detalhes da thread",
   "635f510f4af6bde9": ["Alternar detalhes da thread (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Alternar detalhes da thread",
-  "767a05d136c8f38e": ["Alternar gaveta do terminal (", ["shortcut"], ")"],
-  "9d058a18b3bf4322": "Alternar gaveta do terminal",
-  "69605e01d600b453": "A gaveta do terminal não está disponível",
   "c8931991393ed6ef": ["Alternar painel direito (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Alternar painel direito",
   "43d344f85cc9b2ba": "O painel direito não está disponível",
@@ -15981,7 +15978,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -23429,5 +23435,134 @@
   "020d18c320e5dd3f": "Mover para baixo",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " em cache"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]],
+  "4b2c8969f0979a61": "Concluídas hoje",
+  "8a2bea1df682031d": "Limite de uso",
+  "80eea8bf570080ab": "Revisar",
+  "112347ffd282efaa": "Ver resultado",
+  "cc61c0e08d01bcfe": "Todas",
+  "22edfb9ef11a8ac2": "Nenhuma execução correspondente",
+  "3a38d8a4f875951a": "Agentes",
+  "4182452f82dcd579": "Última execução de cada chat, incluindo tarefas em andamento e resultados de hoje.",
+  "fd7ec0819b7570e9": "Tarefa",
+  "204167c06dc9fb6e": "Status",
+  "9dc30e0b241d564f": "Tempo decorrido",
+  "8fd76fb760f07d7b": "Ações",
+  "2a0d922f648c73b8": "Abrir painel",
+  "503731ae352eabd1": "Abrir monitor de agentes",
+  "201d23b39a70d0df": "Retomar",
+  "630ea052e7a6321b": ["Novo chat em ", ["title"]],
+  "a959d634705a5dc5": "Novo chat",
+  "11187ac1d4e0b079": "Não foi possível iniciar o chat",
+  "86fb10c3c29624a0": "Painel",
+  "a3907d9f1f40a10b": "Ordenar projetos",
+  "183e20a7427af916": "Atividade recente",
+  "784b49560c5d717d": "Ainda não há projetos",
+  "10523afeb5245e9a": "Projetos fixados",
+  "89e97f6ce9412b22": "Outros projetos",
+  "04d2c341dbf608ed": "Navegação do espaço de trabalho",
+  "eda3b35a0ada8665": "Iniciar uma conversa em um projeto",
+  "bdb7cf23b58bea6d": "Nenhum limite informado ainda.",
+  "c58addc4cf31d35b": "Retomar o trabalho",
+  "63a6e6f43bf1dfcb": "Nada está esperando por você.",
+  "58101a00853c7558": [["count"], " atrás"],
+  "8dd32b5e97db711f": [["count"], " à frente"],
+  "5905f82efb0bf135": [["count"], " sem commit"],
+  "d9d9a3d7a0cf8739": ["PR #", ["number"]],
+  "0a9eedcf8190d085": "Fazendo pull…",
+  "123b7b101197354d": [["total"], " no último ano"],
+  "09cdd20ef79e5ff3": "Menos",
+  "a1837e8970bd115d": [["count"], " tokens"],
+  "8d884543763db471": [
+    ["count"],
+    " ",
+    [
+      "n",
+      "plural",
+      {
+        "one": "contribuição",
+        "other": "contribuições"
+      }
+    ]
+  ],
+  "ed7929704f0c3836": "Atividade do Claude",
+  "a599c85188be9c7f": "Dados de exemplo",
+  "95b8b1b9465976c6": "Atividade do Codex",
+  "94cfe051395ec73b": "Atividade do GitHub",
+  "bef25041a2b31590": "Fixe um projeto da lista abaixo para mantê-lo aqui.",
+  "4bebf7e320823569": "Fonte de atividade",
+  "f7458f9a01a9697a": "usado",
+  "fdb5a58674345d57": "restante",
+  "ea86390a27cd7d7f": "Outras contas",
+  "a08d3562802c09aa": "Tokens disponíveis",
+  "ffa36c9c88f1762d": "Maior saldo agora",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " precisa de você"],
+        "other": [["count"], " precisam de você"]
+      }
+    ]
+  ],
+  "82c284fcc8b3ffcb": ["Concluídos: ", ["count"]],
+  "dd26b8b581678aaf": [
+    "Fazer pull de ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " commit"],
+        "other": [["count"], " commits"],
+        "many": [["count"], " commits"]
+      }
+    ]
+  ],
+  "cf223f86906958e5": "Chats iniciados, últimos 7 dias",
+  "d4c173fb3f1f1f20": ["Pelo menos ", ["count"]],
+  "62188cd5dea36d2d": [["count"], " no total"],
+  "1d4b1bde82eb9303": "Novo",
+  "540bf7177e91adde": "Chats resolvidos",
+  "99374e28c7151533": "Sem chats",
+  "4b4347a583a51a97": "Precisa de você",
+  "153dca26049e2574": "Concluído",
+  "958e2fc57cee41dc": ["Mostrar detalhes de ", ["title"]],
+  "bc6d7c6f8a892c2c": "Computador",
+  "0dce44b250821594": "Último chat",
+  "40e87b26054f143d": "Fechar painel",
+  "d66b2a48b5e07d24": "Deixar o painel flutuando sobre o chat",
+  "b7d1f0fcfbcc67a4": "Fixar o painel ao lado do chat",
+  "e4d1f6b3c53ef379": "Minimizar painel",
+  "08b8e2252bcf1470": "Encerrar os terminais deste painel?",
+  "348a391eebf165ea": "Encerrar e fechar",
+  "a0ba56015b1cc514": "Minimizar",
+  "c335442559352dce": "Terminal em execução",
+  "1438c52caf6edbd2": "Terminal aberto",
+  "85dce58cc95211df": "Mostrar",
+  "c9ca93ee351c9956": [
+    "Abertos: ",
+    ["labels"],
+    ". Fechar o painel interrompe tudo o que ainda estiver em execução e limpa o histórico. Minimizar mantém tudo como está."
+  ],
+  "3240113fceec3154": "Abrir ao lado",
+  "2eaafe6f7cfc2190": "Aberto à esquerda",
+  "a3fc729e4dd1068d": "Aberto à direita",
+  "11704012f3da920d": "Fechar este lado",
+  "f8f644d2e10ff981": "Abrir um chat ao lado deste",
+  "ac29b0467dc525e8": "Recentes",
+  "874e55f42e1d7840": "Encontrar um chat",
+  "bb7b2197b9ac1fc7": "Nenhum chat encontrado",
+  "295286b73be64e9c": "Outro projeto",
+  "4952353f852cc6ed": "Solte para abrir à esquerda",
+  "56b518b1fac86fe3": "Solte para abrir à direita",
+  "6c687a7c7f78a5b4": "Redimensionar os dois chats",
+  "784095705664f902": "Abrir no Figma",
+  "18b665436a2b61e7": "Fechar Figma",
+  "030c55e149aff33f": "Arquivo do Figma",
+  "f08a73eac7a48810": "Vinculado neste chat",
+  "fb675dd6f4d940c2": "Último usado neste projeto",
+  "7398bec25f157d5e": "Cole um link do Figma",
+  "a88ef3f8d5575424": "Este não é um link para um arquivo do Figma.",
+  "fbdc748c6dc15d64": ["Não foi possível abrir o arquivo do Figma. ", ["reason"]]
 }

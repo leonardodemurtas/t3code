@@ -26,6 +26,8 @@ interface PreviewPanelShellProps {
   workspaceLabel?: string;
   mode: PreviewPanelMode;
   maximized?: boolean;
+  /** A card over the chat instead of a column beside it. */
+  floating?: boolean;
   inlineSize?: PreviewPanelInlineSize;
   open?: boolean;
   /** Resolve the return target after unmount, when controls hidden by the panel are visible again. */
@@ -63,7 +65,10 @@ function returnFocus(host: HTMLElement, origin: HTMLElement | null) {
     origin.focus({ preventScroll: true });
     if (ownerDocument.activeElement === origin) return true;
   }
-  const toggle = ownerDocument.querySelector<HTMLButtonElement>("[data-right-panel-toggle]");
+  const toggle =
+    ownerDocument.querySelector<HTMLButtonElement>(
+      '[data-thread-pane="active"] [data-right-panel-toggle]',
+    ) ?? ownerDocument.querySelector<HTMLButtonElement>("[data-right-panel-toggle]");
   toggle?.focus();
   return toggle !== null && ownerDocument.activeElement === toggle;
 }
@@ -88,6 +93,7 @@ function PreviewPanelShellFrame(
   const restoreFocusOnUnmount = props.restoreFocusOnUnmount ?? collapsible;
   const open = props.open ?? true;
   const maximized = props.maximized ?? false;
+  const floating = props.floating ?? false;
   const hostRef = useRef<HTMLDivElement | null>(null);
   const returnedFocus = useRef(false);
   const focusOrigin = useRef<HTMLElement | null>(null);
@@ -189,12 +195,14 @@ function PreviewPanelShellFrame(
       onMouseUp={props.onMouseUp}
       className={cn(
         "relative flex h-full min-h-0 min-w-0 max-w-full flex-col self-stretch bg-background",
-        isInline
+        floating &&
+          "pointer-events-auto overflow-clip rounded-xl border border-foreground/20 shadow-2xl",
+        isInline && !floating
           ? maximized
             ? // Maximizing meets the sidebar border or window edge; omit the duplicate border.
               "flex-1"
             : "shrink-0 border-l border-border"
-          : "w-full",
+          : !floating && "w-full",
         collapsible &&
           "[[data-panel-animations=true]_&]:transition-[width] [[data-panel-animations=true]_&]:duration-(--panel-animation-duration) [[data-panel-animations=true]_&]:ease-out",
         collapsible && open && "[[data-panel-animations=true]_&]:starting:w-0!",

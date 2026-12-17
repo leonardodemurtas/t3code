@@ -10268,9 +10268,6 @@
   "cdda050d769e26c1": "Afficher/masquer le panneau des détails du fil",
   "635f510f4af6bde9": ["Afficher/masquer les détails du fil (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Afficher/masquer les détails du fil",
-  "767a05d136c8f38e": ["Afficher/masquer le tiroir du terminal (", ["shortcut"], ")"],
-  "9d058a18b3bf4322": "Afficher/masquer le tiroir du terminal",
-  "69605e01d600b453": "Le tiroir du terminal est indisponible",
   "c8931991393ed6ef": ["Afficher/masquer le panneau de droite (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Afficher/masquer le panneau de droite",
   "43d344f85cc9b2ba": "Le panneau de droite est indisponible",
@@ -16022,7 +16019,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -23528,5 +23534,134 @@
   "020d18c320e5dd3f": "Descendre",
   "f706aecb14cff5d5": ["Entrée : ", ["tokens"], ", ", ["cached"], " en cache"],
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
+  "4b2c8969f0979a61": "Terminées aujourd’hui",
+  "8a2bea1df682031d": "Limite d’utilisation",
+  "80eea8bf570080ab": "Examiner",
+  "112347ffd282efaa": "Voir le résultat",
+  "cc61c0e08d01bcfe": "Toutes",
+  "22edfb9ef11a8ac2": "Aucune exécution correspondante",
+  "3a38d8a4f875951a": "Agents",
+  "4182452f82dcd579": "Dernière exécution de chaque discussion, avec les tâches en cours et les résultats du jour.",
+  "fd7ec0819b7570e9": "Tâche",
+  "204167c06dc9fb6e": "État",
+  "9dc30e0b241d564f": "Durée",
+  "8fd76fb760f07d7b": "Actions",
+  "2a0d922f648c73b8": "Ouvrir le tableau de bord",
+  "503731ae352eabd1": "Ouvrir le suivi des agents",
+  "201d23b39a70d0df": "Reprendre",
+  "630ea052e7a6321b": ["Nouvelle discussion dans ", ["title"]],
+  "a959d634705a5dc5": "Nouvelle discussion",
+  "11187ac1d4e0b079": "Impossible de démarrer la discussion",
+  "86fb10c3c29624a0": "Tableau de bord",
+  "a3907d9f1f40a10b": "Trier les projets",
+  "183e20a7427af916": "Activité récente",
+  "784b49560c5d717d": "Aucun projet pour le moment",
+  "10523afeb5245e9a": "Projets épinglés",
+  "89e97f6ce9412b22": "Autres projets",
+  "04d2c341dbf608ed": "Navigation dans l’espace de travail",
+  "eda3b35a0ada8665": "Démarrer un fil dans un projet",
+  "bdb7cf23b58bea6d": "Aucune limite signalée pour l’instant.",
+  "c58addc4cf31d35b": "Reprendre le travail",
+  "63a6e6f43bf1dfcb": "Rien ne vous attend.",
+  "58101a00853c7558": [["count"], " en retard"],
+  "8dd32b5e97db711f": [["count"], " en avance"],
+  "5905f82efb0bf135": [["count"], " non commités"],
+  "d9d9a3d7a0cf8739": ["PR #", ["number"]],
+  "0a9eedcf8190d085": "Pull en cours…",
+  "123b7b101197354d": [["total"], " sur l'année écoulée"],
+  "09cdd20ef79e5ff3": "Moins",
+  "a1837e8970bd115d": [["count"], " tokens"],
+  "8d884543763db471": [
+    ["count"],
+    " ",
+    [
+      "n",
+      "plural",
+      {
+        "one": "contribution",
+        "other": "contributions"
+      }
+    ]
+  ],
+  "ed7929704f0c3836": "Activité Claude",
+  "a599c85188be9c7f": "Données d’exemple",
+  "95b8b1b9465976c6": "Activité Codex",
+  "94cfe051395ec73b": "Activité GitHub",
+  "bef25041a2b31590": "Épinglez un projet de la liste ci-dessous pour le garder ici.",
+  "4bebf7e320823569": "Source d’activité",
+  "f7458f9a01a9697a": "utilisés",
+  "fdb5a58674345d57": "restants",
+  "ea86390a27cd7d7f": "Autres comptes",
+  "a08d3562802c09aa": "Tokens disponibles",
+  "ffa36c9c88f1762d": "Le plus de marge",
+  "eb61a3b5f74c6a29": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vous attend"],
+        "other": [["count"], " vous attendent"]
+      }
+    ]
+  ],
+  "82c284fcc8b3ffcb": ["Terminés : ", ["count"]],
+  "dd26b8b581678aaf": [
+    "Récupérer ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " commit"],
+        "other": [["count"], " commits"],
+        "many": [["count"], " commits"]
+      }
+    ]
+  ],
+  "cf223f86906958e5": "Chats démarrés, 7 derniers jours",
+  "d4c173fb3f1f1f20": ["Au moins ", ["count"]],
+  "62188cd5dea36d2d": [["count"], " au total"],
+  "1d4b1bde82eb9303": "Nouveau",
+  "540bf7177e91adde": "Chats réglés",
+  "99374e28c7151533": "Aucun chat",
+  "4b4347a583a51a97": "Vous attend",
+  "153dca26049e2574": "Terminé",
+  "958e2fc57cee41dc": ["Afficher les détails de ", ["title"]],
+  "bc6d7c6f8a892c2c": "Ordinateur",
+  "0dce44b250821594": "Dernier chat",
+  "40e87b26054f143d": "Fermer le panneau",
+  "d66b2a48b5e07d24": "Faire flotter le panneau sur le chat",
+  "b7d1f0fcfbcc67a4": "Épingler le panneau à côté du chat",
+  "e4d1f6b3c53ef379": "Réduire le panneau",
+  "08b8e2252bcf1470": "Arrêter les terminaux de ce panneau ?",
+  "348a391eebf165ea": "Arrêter et fermer",
+  "a0ba56015b1cc514": "Réduire",
+  "c335442559352dce": "Terminal en cours d’exécution",
+  "1438c52caf6edbd2": "Terminal ouvert",
+  "85dce58cc95211df": "Afficher",
+  "c9ca93ee351c9956": [
+    "Ouverts : ",
+    ["labels"],
+    ". Fermer le panneau arrête tout ce qui est encore en cours et efface l’historique. Le réduire conserve tout en l’état."
+  ],
+  "3240113fceec3154": "Ouvrir à côté",
+  "2eaafe6f7cfc2190": "Ouvert à gauche",
+  "a3fc729e4dd1068d": "Ouvert à droite",
+  "11704012f3da920d": "Fermer ce côté",
+  "f8f644d2e10ff981": "Ouvrir un chat à côté de celui-ci",
+  "ac29b0467dc525e8": "Récents",
+  "874e55f42e1d7840": "Rechercher un chat",
+  "bb7b2197b9ac1fc7": "Aucun chat trouvé",
+  "295286b73be64e9c": "Autre projet",
+  "4952353f852cc6ed": "Déposer pour ouvrir à gauche",
+  "56b518b1fac86fe3": "Déposer pour ouvrir à droite",
+  "6c687a7c7f78a5b4": "Redimensionner les deux chats",
+  "784095705664f902": "Ouvrir dans Figma",
+  "18b665436a2b61e7": "Fermer Figma",
+  "030c55e149aff33f": "Fichier Figma",
+  "f08a73eac7a48810": "Lié dans ce chat",
+  "fb675dd6f4d940c2": "Dernier utilisé dans ce projet",
+  "7398bec25f157d5e": "Coller un lien Figma",
+  "a88ef3f8d5575424": "Ce lien ne mène pas à un fichier Figma.",
+  "fbdc748c6dc15d64": ["Impossible d’ouvrir le fichier Figma. ", ["reason"]]
 }

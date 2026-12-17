@@ -78,9 +78,11 @@ function MainWindowBrowserSurfaceSlot(props: BrowserSurfaceSlotProps) {
   // The lease lives as long as this element for one tab, so the ref callback owns it.
   const attachSurface = (element: HTMLDivElement) => {
     let lease = acquireBrowserSurface(tabId, fitSourceContent);
-    // The webview lives in a fixed layer outside the slot, so a sheet's stacking context would cover
-    // it. Lift it above the sheet, and its overlays with it, since they cannot leave the sheet's context.
-    const sheet = element.closest('[data-slot="sheet-viewport"]');
+    // The webview lives in a fixed layer outside the slot, so the stacking context of a sheet or a
+    // floating panel would cover it. Lift it above that, and its overlays with it, since they cannot leave the sheet's context.
+    const sheet = element.closest(
+      '[data-slot="sheet-viewport"], [data-right-panel-floating="true"]',
+    );
     const minZIndex = sheet ? Number(getComputedStyle(sheet).zIndex) + 1 || 0 : 0;
     if (sheet?.parentElement && minZIndex > 0) {
       setLifted({ zIndex: minZIndex, container: sheet.parentElement });

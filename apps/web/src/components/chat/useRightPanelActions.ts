@@ -80,6 +80,7 @@ interface RightPanelActionsInput {
   readonly subagentsSurfaceAvailable: boolean;
   readonly gitCwd: string | null;
   readonly activeProjectCwd: string | null;
+  readonly rightPanelFloating: boolean;
   readonly onDiffPanelOpen: (() => void) | undefined;
 }
 
@@ -120,6 +121,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     subagentsSurfaceAvailable,
     gitCwd,
     activeProjectCwd,
+    rightPanelFloating,
     onDiffPanelOpen,
   } = input;
 
@@ -215,6 +217,11 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
   };
   const keepFileSurfaceStable = useStableCallback(keepFileSurface);
   const closePreviewPanel = () => {
+    if (activeThreadRef && rightPanelFloating) {
+      // Minimizing keeps its size and tabs, and leaves the chat clear of a second floating view.
+      useRightPanelStore.getState().close(activeThreadRef);
+      return;
+    }
     if (activeThreadRef) {
       const source = panelSurfaceMiniPlayerSource(activeRightPanelSurface);
       if (source) {

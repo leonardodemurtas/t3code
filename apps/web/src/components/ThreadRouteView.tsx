@@ -6,7 +6,7 @@ import type { ScopedThreadRef } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import ChatView from "./ChatView";
 import { PoppedOutThreadState } from "./ThreadPopoutHost";
@@ -14,6 +14,12 @@ import { BackgroundThreadContext, HiddenThreadContext } from "./chat/backgroundT
 import { Button } from "./ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";
+import { SplitView } from "./split/SplitView";
+import { ThreadPaneContext } from "./split/threadPane";
+import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
+import { useStableCallback } from "../hooks/useStableCallback";
+import { useSplitPaneActions } from "../splitPanes";
+import { WorkspaceBar } from "./WorkspaceNavigation";
 import { useComposerDraftStore } from "../composerDraftStore";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
 import { useThreadPopout } from "../threadPopoutStore";
@@ -84,7 +90,59 @@ export function ThreadRouteView({
   target: ThreadRouteTarget;
   background?: boolean;
 }) {
+  return (
+    <SidebarInset
+      className="h-svh min-h-0 overflow-hidden overscroll-y-none md:h-dvh"
+      inert={background}
+    >
+      <WorkspaceBar current="chat" />
+      <div className="workspace-below-bar contents">
+        <SplitView
+          route={target}
+          background={background}
+          renderChat={(pane, chat, active) => (
+            <ThreadPane paneId={pane.id} target={chat} background={background} active={active} />
+          )}
+        />
+      </div>
+    </SidebarInset>
+  );
+}
+
+/** A chat that can no longer show: the pane closes when another is open, else the app goes home. */
+function LeavePane({ paneId }: { readonly paneId: string }) {
+  const actions = useSplitPaneActions();
+  const closeStable = useStableCallback(() => void actions.close(paneId));
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- closes the pane once its thread is confirmed gone or hidden
+  useEffect(closeStable, [closeStable]);
+  return null;
+}
+
+function RetargetPane({ paneId, target }: { readonly paneId: string; target: ScopedThreadRef }) {
+  const actions = useSplitPaneActions();
+  const retargetStable = useStableCallback(() => {
+    actions.retarget(paneId, { kind: "server", threadRef: target });
+  });
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- points the pane at the thread its sent draft became; the route only follows the active pane
+  useEffect(retargetStable, [retargetStable]);
+  return null;
+}
+
+function ThreadPane({
+  paneId,
+  target,
+  background,
+  active,
+}: {
+  readonly paneId: string;
+  readonly target: ThreadRouteTarget;
+  readonly background: boolean;
+  readonly active: boolean;
+}) {
   const navigate = useNavigate();
+  const splitActions = useSplitPaneActions();
+  const inSplit = use(ThreadPaneContext)?.side != null;
+  const leave = inSplit ? <LeavePane paneId={paneId} /> : <Navigate to="/" replace />;
   // Matches still name the thread being left while a navigation away from it loads.
   const navigating = useRouterState({ select: (state) => state.isLoading });
   const draftId = target.kind === "draft" ? target.draftId : null;
@@ -184,11 +242,28 @@ export function ThreadRouteView({
       clearPendingFileDropsForThread(target.threadRef);
       // A navigation under way, such as archive opening the project's draft, is not replaced.
       if (!background && !navigating) {
-        void navigate({ to: "/", replace: true });
+        if (inSplit) void splitActions.close(paneId);
+        else void navigate({ to: "/", replace: true });
       }
     }
-  }, [background, bootstrapComplete, navigate, navigating, renderState, target]);
+  }, [
+    background,
+    bootstrapComplete,
+    inSplit,
+    navigate,
+    navigating,
+    paneId,
+    renderState,
+    splitActions,
+    target,
+  ]);
 
+  const followDraft = (thread: ScopedThreadRef) =>
+    active ? (
+      <Navigate to="/$environmentId/$threadId" params={buildThreadRouteParams(thread)} replace />
+    ) : (
+      <RetargetPane paneId={paneId} target={thread} />
+    );
   let view: React.ReactNode = null;
   let redirect: React.ReactNode = null;
   if (target.kind === "draft") {
@@ -199,7 +274,7 @@ export function ThreadRouteView({
       )
     ) {
       // A draft whose thread is already live and hidden (mid-promotion): never mount it.
-      redirect = <Navigate to="/" replace />;
+      redirect = leave;
     } else if (draftSession) {
       view = (
         <ChatView
@@ -213,16 +288,10 @@ export function ThreadRouteView({
       );
     } else if (draftRedirect && hiddenKeys.has(threadKey(draftRedirect))) {
       // Back to a promoted draft whose thread is now hidden: never mount it.
-      redirect = <Navigate to="/" replace />;
+      redirect = leave;
     } else if (draftRedirect && hidingAnywhere && draftRedirectShell === null) {
       // While hiding, a thread outside the live list is judged by the server route, unmounted here.
-      redirect = (
-        <Navigate
-          to="/$environmentId/$threadId"
-          params={buildThreadRouteParams(draftRedirect)}
-          replace
-        />
-      );
+      redirect = followDraft(draftRedirect);
     } else if (draftRedirect) {
       // Same slot and key as the server route renders, so the swap keeps this instance.
       view = (
@@ -233,25 +302,19 @@ export function ThreadRouteView({
           routeKind="server"
         />
       );
-      redirect = (
-        <Navigate
-          to="/$environmentId/$threadId"
-          params={buildThreadRouteParams(draftRedirect)}
-          replace
-        />
-      );
+      redirect = followDraft(draftRedirect);
     } else {
-      redirect = <Navigate to="/" replace />;
+      redirect = leave;
     }
   } else if (renderState === "unreachable") {
     view = <UnreachableEnvironmentState />;
   } else if (hiddenByTagFilter) {
-    redirect = <Navigate to="/" replace />;
+    redirect = leave;
   } else if (loadFailure !== null) {
     view = <ThreadLoadFailedState error={loadFailure} />;
   } else if (offShellBlocked) {
     // Before the shell bootstraps, a listed visible thread can still look off-shell.
-    if (bootstrapComplete && unlistedThread !== null) redirect = <Navigate to="/" replace />;
+    if (bootstrapComplete && unlistedThread !== null) redirect = leave;
   } else if (poppedOut) {
     view = <PoppedOutThreadState threadRef={target.threadRef} />;
   } else if (renderState === "ready" || (renderState === "loading" && serverThreadShell !== null)) {
@@ -265,16 +328,15 @@ export function ThreadRouteView({
     );
   }
 
+  // Only the active pane's composer is the one app-wide actions write to.
+  const composerHandle = useComposerHandleContext();
   return (
-    <SidebarInset
-      className="h-svh min-h-0 overflow-hidden overscroll-y-none md:h-dvh"
-      inert={background}
-    >
-      <BackgroundThreadContext value={background}>
-        <HiddenThreadContext value={background}>{view}</HiddenThreadContext>
-      </BackgroundThreadContext>
+    <BackgroundThreadContext value={background || !active}>
+      <HiddenThreadContext value={background}>
+        <ComposerHandleContext value={active ? composerHandle : null}>{view}</ComposerHandleContext>
+      </HiddenThreadContext>
       {background ? null : redirect}
-    </SidebarInset>
+    </BackgroundThreadContext>
   );
 }
 
